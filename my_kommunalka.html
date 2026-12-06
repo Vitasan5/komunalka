@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#7256a3">
+<title>Моя коммуналка</title>
+<style>
+:root{--accent:#167a6b;--bg:#e7f4f1;--card:#fff;--text:#202322;--muted:#6d7774}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);font-family:Arial,sans-serif;color:var(--text)}
+.app{max-width:620px;margin:auto;padding:16px}
+h1{font-size:25px;margin:6px 0 16px}
+.card{background:var(--card);border-radius:18px;padding:16px;margin-bottom:12px;box-shadow:0 2px 10px #0000000d}
+.monthbar{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.monthbar button{width:44px;height:40px;border:0;border-radius:12px;background:#f0ebf8;color:var(--accent);font-size:22px}
+.monthname{text-align:center;font-size:19px;font-weight:700;flex:1}
+.row{display:grid;grid-template-columns:1fr 115px;gap:10px;align-items:center;padding:11px 0;border-bottom:1px solid #eee}
+.row:last-child{border-bottom:0}
+.name{font-weight:600}.sub{font-size:12px;color:var(--muted);margin-top:4px}
+input{width:100%;padding:11px;border:1px solid #ddd;border-radius:10px;font-size:16px;background:#fff}
+.total{font-size:21px;font-weight:800;display:flex;justify-content:space-between;margin-top:8px}
+.waterbox{background:#f7f4fb;border-radius:12px;padding:10px;margin-top:8px}
+.waterline{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+button.primary{width:100%;padding:13px;border:0;border-radius:12px;background:var(--accent);color:white;font-size:16px;font-weight:700}
+button.secondary{padding:10px 12px;border:0;border-radius:10px;background:#eee8f5;color:var(--text);font-size:14px}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.tab{padding:12px;border:0;border-radius:12px;background:#fff;font-weight:700;color:var(--muted)}
+.tab.active{background:var(--accent);color:#fff}
+.hidden{display:none}
+.setting{margin-bottom:14px}
+.setting label{display:block;font-weight:600;margin-bottom:6px}
+.note{font-size:13px;color:var(--muted);line-height:1.4}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.file{display:none}
+.status{font-size:13px;color:var(--accent);margin-top:8px;min-height:18px}
+@media(max-width:420px){.row{grid-template-columns:1fr 105px}.app{padding:12px}}
+</style>
+</head>
+<body>
+<div class="app">
+  <h1>🏠 Моя коммуналка</h1>
+
+  <div class="tabs">
+    <button class="tab active" id="tabMonth">Месяц</button>
+    <button class="tab" id="tabSettings">Настройки</button>
+  </div>
+
+  <section id="monthScreen">
+    <div class="card">
+      <div class="monthbar">
+        <button id="prevMonth">‹</button>
+        <div class="monthname" id="monthName"></div>
+        <button id="nextMonth">›</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="row">
+        <div><div class="name">⚡ Электричество</div><div class="sub">Сумма из приложения поставщика</div></div>
+        <input id="electricity" type="number" step="0.01">
+      </div>
+
+      <div class="row">
+        <div><div class="name">🔥 Газ</div><div class="sub">Постоянная сумма, можно изменить</div></div>
+        <input id="gas" type="number" step="0.01">
+      </div>
+
+      <div class="row">
+        <div><div class="name">🗑 Мусор</div><div class="sub">Постоянная сумма, можно изменить</div></div>
+        <input id="trash" type="number" step="0.01">
+      </div>
+
+      <div class="row">
+        <div><div class="name">🏠 Капремонт</div><div class="sub">Постоянная сумма, можно изменить</div></div>
+        <input id="capital" type="number" step="0.01">
+      </div>
+
+      <div class="row">
+        <div>
+          <div class="name">💧 Вода</div>
+          <div class="sub" id="waterCalc">Введите показания</div>
+          <div class="waterbox">
+            <div class="waterline">
+              <div><div class="sub">Предыдущие</div><input id="waterPrev" type="number" step="0.01"></div>
+              <div><div class="sub">Текущие</div><input id="waterCurrent" type="number" step="0.01"></div>
+            </div>
+          </div>
+        </div>
+        <div><input id="waterAmount" type="number" step="0.01" readonly></div>
+      </div>
+
+      <div class="row">
+        <div><div class="name">📺 ТВ</div><div class="sub">Учитывается в общем расходе</div></div>
+        <input id="tv" type="number" step="0.01">
+      </div>
+
+      <div class="row">
+        <div><div class="name">📱 Связь</div><div class="sub">Учитывается в общем расходе</div></div>
+        <input id="phone" type="number" step="0.01">
+      </div>
+
+      <div class="row">
+        <div><div class="name">🚗 ОСАГО</div><div class="sub">Учитывается в общем расходе</div></div>
+        <input id="osago" type="number" step="0.01">
+      </div>
+
+      <div class="total"><span>ИТОГО ЗА МЕСЯЦ</span><span id="total">0,00 ₽</span></div>
+    </div>
+
+    <div class="card">
+      <button class="primary" id="paidBtn">✓ Отметить месяц оплаченным</button>
+      <div class="status" id="paidStatus"></div>
+    </div>
+  </section>
+
+  <section id="settingsScreen" class="hidden">
+    <div class="card">
+      <h2>⚙️ Настройки</h2>
+
+      <div class="setting">
+        <label for="waterRate">Цена воды за 1 м³</label>
+        <input id="waterRate" type="number" step="0.01">
+        <div class="note">Тариф применяется только к новым расчётам. Старые месяцы не пересчитываются.</div>
+      </div>
+
+      <div class="setting">
+        <label>Тарифы и постоянные суммы</label>
+        <div class="note">Эти значения используются для новых месяцев. Изменение тарифа не пересчитывает старые месяцы.</div>
+      </div>
+
+      <div class="setting"><label>🔥 Газ, ₽</label><input id="setGas" type="number" step="0.01"></div>
+      <div class="setting"><label>🗑 Мусор, ₽</label><input id="setTrash" type="number" step="0.01"></div>
+      <div class="setting"><label>🏠 Капремонт, ₽</label><input id="setCapital" type="number" step="0.01"></div>
+      <div class="setting"><label>📺 ТВ, ₽</label><input id="setTv" type="number" step="0.01"></div>
+      <div class="setting"><label>📱 Связь, ₽</label><input id="setPhone" type="number" step="0.01"></div>
+      <div class="setting"><label>🚗 ОСАГО, ₽</label><input id="setOsago" type="number" step="0.01"></div>
+      <button class="primary" id="saveSettings">Сохранить тарифы</button>
+      <div class="status" id="settingsStatus"></div>
+    </div>
+
+    <div class="card">
+      <h2>💾 Резервная копия</h2>
+      <div class="note">Данные хранятся только на этом устройстве. Экспортируйте резервную копию перед сменой телефона.</div>
+      <div class="actions" style="margin-top:12px">
+        <button class="secondary" id="exportBtn">Скачать копию</button>
+        <button class="secondary" id="shareBtn">Поделиться</button>
+        <button class="secondary" id="importBtn">Восстановить</button>
+      </div>
+      <input class="file" id="importFile" type="file" accept=".json">
+      <div class="note" style="margin-top:10px">На Android файл обычно сначала сохраняется в «Загрузки». Кнопка «Поделиться» попробует сразу открыть системное меню Android: Telegram, Google Диск, почта и т. п. Если браузер не поддерживает эту функцию, используйте «Скачать копию» → «Загрузки» → меню файла → «Поделиться».</div>
+      <div class="status" id="backupStatus"></div>
+    </div>
+  </section>
+</div>
+
+<script>
+const KEY='my-utilities-v1';
+const months=['Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'];
+
+const defaults={
+  waterRate:79.99,
+  fixed:{gas:387.27,trash:208.11,capital:750,tv:500,phone:450,osago:389},
+  months:{
+    '2026-12':{
+      electricity:2056, gas:387.27, trash:208.11, capital:750,
+      waterPrev:0, waterCurrent:0, waterRate:79.99,
+      tv:500, phone:450, osago:389, paid:true
+    }
+  }
+};
+
+let data=load();
+let current=new Date(2026,11,1);
+let selectedKey='2026-12';
+
+function load(){
+  try{
+    const x=JSON.parse(localStorage.getItem(KEY));
+    if(x && x.months) return x;
+  }catch(e){}
+  return structuredClone(defaults);
+}
+function save(){localStorage.setItem(KEY,JSON.stringify(data));}
+
+function keyOf(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')}
+function monthTitle(d){return months[d.getMonth()]+' '+d.getFullYear()}
+function ensureMonth(key){
+  if(data.months[key]) return;
+  const [y,m]=key.split('-').map(Number);
+  const prev=new Date(y,m-2,1);
+  const pk=keyOf(prev);
+  const p=data.months[pk] || {};
+  const prevWater=p.waterCurrent ?? 0;
+  data.months[key]={
+    electricity:0,
+    gas:p.gas ?? data.fixed.gas,
+    trash:p.trash ?? data.fixed.trash,
+    capital:p.capital ?? data.fixed.capital,
+    waterPrev:prevWater,
+    waterCurrent:prevWater,
+    waterRate:data.waterRate,
+    tv:p.tv ?? data.fixed.tv,
+    phone:p.phone ?? data.fixed.phone,
+    osago:p.osago ?? data.fixed.osago,
+    paid:false
+  };
+  save();
+}
+function money(n){return (Number(n)||0).toLocaleString('ru-RU',{minimumFractionDigits:2,maximumFractionDigits:2})+' ₽'}
+function val(id){return Number(document.getElementById(id).value)||0}
+
+function renderSettings(){
+  document.getElementById('waterRate').value=data.months[selectedKey]?.waterRate ?? data.waterRate;
+  document.getElementById('setGas').value=data.fixed.gas;
+  document.getElementById('setTrash').value=data.fixed.trash;
+  document.getElementById('setCapital').value=data.fixed.capital;
+  document.getElementById('setTv').value=data.fixed.tv;
+  document.getElementById('setPhone').value=data.fixed.phone;
+  document.getElementById('setOsago').value=data.fixed.osago;
+}
+
+function render(){
+  selectedKey=keyOf(current);
+  ensureMonth(selectedKey);
+  const m=data.months[selectedKey];
+
+  document.getElementById('monthName').textContent=monthTitle(current);
+  for(const id of ['electricity','gas','trash','capital','waterPrev','waterCurrent','tv','phone','osago'])
+    document.getElementById(id).value=m[id] ?? 0;
+
+  document.getElementById('waterRate').value=m.waterRate ?? data.waterRate;
+  calculate();
+  document.getElementById('paidStatus').textContent=m.paid?'✓ Этот месяц отмечен как оплаченный':'';
+  document.getElementById('paidBtn').textContent=m.paid?'✓ Месяц оплачен':'✓ Отметить месяц оплаченным';
+  renderSettings();
+}
+function calculate(){
+  const m=data.months[selectedKey];
+  const rate=Number(m.waterRate)||0;
+  const consumption=Math.max(0,(Number(m.waterCurrent)||0)-(Number(m.waterPrev)||0));
+  const water=consumption*rate;
+  m.waterAmount=water;
+  document.getElementById('waterAmount').value=water.toFixed(2);
+  document.getElementById('waterCalc').textContent=`${consumption.toLocaleString('ru-RU')} м³ × ${rate.toFixed(2).replace('.',',')} ₽/м³`;
+  const total=['electricity','gas','trash','capital','tv','phone','osago'].reduce((s,k)=>s+(Number(m[k])||0),0)+water;
+  document.getElementById('total').textContent=money(total);
+  save();
+}
+function updateField(id){
+  const m=data.months[selectedKey];
+  m[id]=Number(document.getElementById(id).value)||0;
+  if(['gas','trash','capital','tv','phone','osago'].includes(id)) data.fixed[id]=m[id];
+  calculate();
+}
+for(const id of ['electricity','gas','trash','capital','waterPrev','waterCurrent','tv','phone','osago']){
+  document.getElementById(id).addEventListener('input',()=>updateField(id));
+}
+document.getElementById('saveSettings').onclick=()=>{
+  data.fixed.gas=Number(document.getElementById('setGas').value)||0;
+  data.fixed.trash=Number(document.getElementById('setTrash').value)||0;
+  data.fixed.capital=Number(document.getElementById('setCapital').value)||0;
+  data.fixed.tv=Number(document.getElementById('setTv').value)||0;
+  data.fixed.phone=Number(document.getElementById('setPhone').value)||0;
+  data.fixed.osago=Number(document.getElementById('setOsago').value)||0;
+  data.waterRate=Number(document.getElementById('waterRate').value)||0;
+  save();
+  document.getElementById('settingsStatus').textContent='Тарифы сохранены. Текущий месяц не изменён.';
+};
+
+document.getElementById('waterRate').addEventListener('input',()=>{
+  const r=Number(document.getElementById('waterRate').value)||0;
+  data.months[selectedKey].waterRate=r;
+  data.waterRate=r;
+  calculate();
+});
+document.getElementById('prevMonth').onclick=()=>{current.setMonth(current.getMonth()-1);render()};
+document.getElementById('nextMonth').onclick=()=>{current.setMonth(current.getMonth()+1);render()};
+document.getElementById('paidBtn').onclick=()=>{
+  const m=data.months[selectedKey]; m.paid=!m.paid; save(); render();
+};
+
+document.getElementById('tabMonth').onclick=()=>{
+  document.getElementById('monthScreen').classList.remove('hidden');
+  document.getElementById('settingsScreen').classList.add('hidden');
+  document.getElementById('tabMonth').classList.add('active');
+  document.getElementById('tabSettings').classList.remove('active');
+};
+document.getElementById('tabSettings').onclick=()=>{
+  document.getElementById('monthScreen').classList.add('hidden');
+  document.getElementById('settingsScreen').classList.remove('hidden');
+  document.getElementById('tabMonth').classList.remove('active');
+  document.getElementById('tabSettings').classList.add('active');
+  renderSettings();
+};
+
+function backupBlob(){
+  return new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+}
+document.getElementById('exportBtn').onclick=()=>{
+  const blob=backupBlob();
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);
+  a.download='Моя_коммуналка_резерв.json';
+  a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+  document.getElementById('backupStatus').textContent='Копия сохранена в «Загрузки».';
+};
+document.getElementById('shareBtn').onclick=async()=>{
+  const blob=backupBlob();
+  const file=new File([blob],'Моя_коммуналка_резерв.json',{type:'application/json'});
+  if(navigator.share && (!navigator.canShare || navigator.canShare({files:[file]}))){
+    try{
+      await navigator.share({title:'Резервная копия «Моя коммуналка»',text:'Резервная копия данных',files:[file]});
+      document.getElementById('backupStatus').textContent='Готово.';
+    }catch(e){
+      if(e.name!=='AbortError') document.getElementById('backupStatus').textContent='Не удалось открыть меню «Поделиться».';
+    }
+  }else{
+    document.getElementById('backupStatus').textContent='Браузер не поддерживает прямую отправку файла. Используйте скачанный файл из папки «Загрузки».';
+  }
+};
+document.getElementById('importBtn').onclick=()=>document.getElementById('importFile').click();
+document.getElementById('importFile').addEventListener('change',e=>{
+  const file=e.target.files[0]; if(!file)return;
+  const reader=new FileReader();
+  reader.onload=()=>{
+    try{
+      const imported=JSON.parse(reader.result);
+      if(!imported.months) throw new Error();
+      data=imported; save();
+      current=new Date(2026,11,1); render();
+      document.getElementById('backupStatus').textContent='Данные восстановлены.';
+    }catch(err){document.getElementById('backupStatus').textContent='Не удалось восстановить файл.'}
+  };
+  reader.readAsText(file);
+});
+
+render();
+</script>
+</body>
+</html>
