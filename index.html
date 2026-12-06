@@ -1,342 +1,2682 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#7256a3">
+
+<meta name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+
+<meta name="theme-color" content="#167a6b">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Моя коммуналка">
+
+<!-- Встроенная иконка -->
+<link rel="icon" type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%23167a6b'/%3E%3Cpath d='M25 61 64 28l39 33v39c0 4-3 7-7 7H32c-4 0-7-3-7-7Z' fill='white'/%3E%3Cpath d='M51 107V72h26v35' fill='%23167a6b'/%3E%3Cpath d='M40 60h48' stroke='%23167a6b' stroke-width='7' stroke-linecap='round'/%3E%3C/svg%3E">
+
 <title>Моя коммуналка</title>
+
 <style>
-:root{--accent:#167a6b;--bg:#e7f4f1;--card:#fff;--text:#202322;--muted:#6d7774}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);font-family:Arial,sans-serif;color:var(--text)}
-.app{max-width:620px;margin:auto;padding:16px}
-h1{font-size:25px;margin:6px 0 16px}
-.card{background:var(--card);border-radius:18px;padding:16px;margin-bottom:12px;box-shadow:0 2px 10px #0000000d}
-.monthbar{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.monthbar button{width:44px;height:40px;border:0;border-radius:12px;background:#f0ebf8;color:var(--accent);font-size:22px}
-.monthname{text-align:center;font-size:19px;font-weight:700;flex:1}
-.row{display:grid;grid-template-columns:1fr 115px;gap:10px;align-items:center;padding:11px 0;border-bottom:1px solid #eee}
-.row:last-child{border-bottom:0}
-.name{font-weight:600}.sub{font-size:12px;color:var(--muted);margin-top:4px}
-input{width:100%;padding:11px;border:1px solid #ddd;border-radius:10px;font-size:16px;background:#fff}
-.total{font-size:21px;font-weight:800;display:flex;justify-content:space-between;margin-top:8px}
-.waterbox{background:#f7f4fb;border-radius:12px;padding:10px;margin-top:8px}
-.waterline{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-button.primary{width:100%;padding:13px;border:0;border-radius:12px;background:var(--accent);color:white;font-size:16px;font-weight:700}
-button.secondary{padding:10px 12px;border:0;border-radius:10px;background:#eee8f5;color:var(--text);font-size:14px}
-.tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
-.tab{padding:12px;border:0;border-radius:12px;background:#fff;font-weight:700;color:var(--muted)}
-.tab.active{background:var(--accent);color:#fff}
-.hidden{display:none}
-.setting{margin-bottom:14px}
-.setting label{display:block;font-weight:600;margin-bottom:6px}
-.note{font-size:13px;color:var(--muted);line-height:1.4}
-.actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.file{display:none}
-.status{font-size:13px;color:var(--accent);margin-top:8px;min-height:18px}
-@media(max-width:420px){.row{grid-template-columns:1fr 105px}.app{padding:12px}}
+:root{
+  --accent:#167a6b;
+  --accent-dark:#105c51;
+  --bg:#e7f4f1;
+  --card:#ffffff;
+  --text:#202322;
+  --muted:#6d7774;
+  --line:#dce7e4;
+  --input:#f7faf9;
+  --green:#2d936c;
+  --yellow:#e4a927;
+  --red:#d85c5c;
+  --shadow:0 5px 20px rgba(22,122,107,.08);
+}
+
+*{
+  box-sizing:border-box;
+}
+
+html{
+  background:var(--bg);
+}
+
+body{
+  margin:0;
+  font-family:
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    Roboto,
+    Arial,
+    sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  min-height:100vh;
+}
+
+button,
+input{
+  font:inherit;
+}
+
+button{
+  cursor:pointer;
+}
+
+.app{
+  width:min(760px,100%);
+  margin:0 auto;
+  padding:14px 14px 32px;
+}
+
+.header{
+  background:var(--accent);
+  color:white;
+  border-radius:20px;
+  padding:18px 18px 16px;
+  box-shadow:var(--shadow);
+  margin-bottom:12px;
+}
+
+.header-row{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+}
+
+.logo{
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+
+.logo-icon{
+  width:46px;
+  height:46px;
+  border-radius:14px;
+  background:white;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:25px;
+}
+
+.logo-title{
+  font-size:21px;
+  font-weight:800;
+}
+
+.logo-sub{
+  font-size:12px;
+  opacity:.82;
+  margin-top:2px;
+}
+
+.install-top{
+  border:1px solid rgba(255,255,255,.35);
+  background:rgba(255,255,255,.12);
+  color:white;
+  padding:8px 11px;
+  border-radius:12px;
+  font-size:12px;
+  white-space:nowrap;
+}
+
+.tabs{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:7px;
+  margin-bottom:12px;
+}
+
+.tab{
+  border:0;
+  background:white;
+  color:var(--muted);
+  border-radius:13px;
+  padding:10px 5px;
+  box-shadow:var(--shadow);
+  font-size:12px;
+  font-weight:600;
+}
+
+.tab.active{
+  background:var(--accent);
+  color:white;
+}
+
+.page{
+  display:none;
+}
+
+.page.active{
+  display:block;
+}
+
+.card{
+  background:var(--card);
+  border-radius:18px;
+  padding:16px;
+  box-shadow:var(--shadow);
+  margin-bottom:12px;
+}
+
+.month-nav{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+}
+
+.month-button{
+  width:42px;
+  height:42px;
+  border:0;
+  background:var(--bg);
+  color:var(--accent);
+  border-radius:13px;
+  font-size:22px;
+  font-weight:700;
+}
+
+.month-name{
+  text-align:center;
+  font-size:20px;
+  font-weight:800;
+  flex:1;
+}
+
+.paid-badge{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  margin-top:7px;
+  padding:5px 10px;
+  border-radius:20px;
+  background:#e4f5ee;
+  color:#267c5c;
+  font-size:12px;
+  font-weight:700;
+}
+
+.not-paid-badge{
+  background:#fff3dc;
+  color:#a66a08;
+}
+
+.total{
+  text-align:center;
+  padding:19px 10px 18px;
+  margin-top:12px;
+  background:linear-gradient(135deg,#edf9f6,#ffffff);
+  border-radius:17px;
+  border:1px solid #dceee9;
+}
+
+.total-label{
+  color:var(--muted);
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:.4px;
+}
+
+.total-value{
+  color:var(--accent-dark);
+  font-size:32px;
+  font-weight:900;
+  margin-top:3px;
+}
+
+.payment{
+  border:1px solid var(--line);
+  border-radius:15px;
+  padding:13px;
+  margin-bottom:9px;
+  background:#fff;
+}
+
+.payment:last-child{
+  margin-bottom:0;
+}
+
+.payment-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+}
+
+.payment-name{
+  display:flex;
+  align-items:center;
+  gap:9px;
+  font-weight:750;
+  font-size:15px;
+}
+
+.payment-icon{
+  width:34px;
+  height:34px;
+  border-radius:10px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:var(--bg);
+  font-size:18px;
+}
+
+.payment-value{
+  font-size:16px;
+  font-weight:800;
+}
+
+.payment-sub{
+  color:var(--muted);
+  font-size:12px;
+  margin:5px 0 0 43px;
+}
+
+.payment-edit{
+  margin-top:9px;
+}
+
+.input-row{
+  display:flex;
+  gap:8px;
+  align-items:center;
+}
+
+.input{
+  width:100%;
+  border:1px solid var(--line);
+  background:var(--input);
+  color:var(--text);
+  border-radius:11px;
+  padding:10px 11px;
+  outline:none;
+}
+
+.input:focus{
+  border-color:var(--accent);
+  background:white;
+}
+
+.small-input{
+  max-width:130px;
+}
+
+.water-fields{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:8px;
+  margin-top:10px;
+}
+
+.field-label{
+  font-size:11px;
+  color:var(--muted);
+  margin-bottom:4px;
+}
+
+.button{
+  width:100%;
+  border:0;
+  border-radius:13px;
+  padding:12px 14px;
+  background:var(--accent);
+  color:white;
+  font-weight:750;
+  margin-top:10px;
+}
+
+.button:hover{
+  background:var(--accent-dark);
+}
+
+.button.secondary{
+  background:var(--bg);
+  color:var(--accent-dark);
+}
+
+.button.danger{
+  background:#f9e7e7;
+  color:#b44848;
+}
+
+.button.outline{
+  background:white;
+  color:var(--accent);
+  border:1px solid var(--accent);
+}
+
+.section-title{
+  font-size:17px;
+  font-weight:850;
+  margin:3px 0 13px;
+}
+
+.setting{
+  padding:12px 0;
+  border-bottom:1px solid var(--line);
+}
+
+.setting:last-child{
+  border-bottom:0;
+}
+
+.setting-row{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+}
+
+.setting-name{
+  font-weight:700;
+}
+
+.setting-desc{
+  font-size:11px;
+  color:var(--muted);
+  margin-top:3px;
+}
+
+.setting input{
+  width:130px;
+  text-align:right;
+}
+
+.future{
+  background:#f7faf9;
+  border:1px dashed #b9cbc6;
+  color:var(--muted);
+}
+
+.future-title{
+  color:var(--text);
+  font-weight:800;
+  margin-bottom:6px;
+}
+
+.future-list{
+  margin:8px 0 0;
+  padding-left:19px;
+  line-height:1.7;
+  font-size:13px;
+}
+
+.backup-box{
+  background:#f7faf9;
+  border-radius:14px;
+  padding:13px;
+  font-size:13px;
+  color:var(--muted);
+  line-height:1.5;
+}
+
+.status{
+  text-align:center;
+  color:var(--muted);
+  font-size:12px;
+  min-height:17px;
+  margin-top:9px;
+}
+
+.file-label{
+  display:block;
+  width:100%;
+  border:1px solid var(--accent);
+  color:var(--accent);
+  background:white;
+  border-radius:13px;
+  padding:12px 14px;
+  text-align:center;
+  font-weight:750;
+  margin-top:10px;
+  cursor:pointer;
+}
+
+.file-label input{
+  display:none;
+}
+
+.install-card{
+  background:#eef8f5;
+  border:1px solid #cfe7e0;
+}
+
+.install-title{
+  font-size:16px;
+  font-weight:800;
+  margin-bottom:6px;
+}
+
+.install-text{
+  font-size:13px;
+  color:var(--muted);
+  line-height:1.5;
+}
+
+.footer{
+  text-align:center;
+  color:var(--muted);
+  font-size:11px;
+  margin-top:15px;
+}
+
+.toast{
+  position:fixed;
+  left:50%;
+  bottom:18px;
+  transform:translateX(-50%) translateY(20px);
+  opacity:0;
+  pointer-events:none;
+  background:#202322;
+  color:white;
+  padding:11px 15px;
+  border-radius:13px;
+  font-size:13px;
+  z-index:100;
+  transition:.2s;
+  max-width:90%;
+  text-align:center;
+}
+
+.toast.show{
+  opacity:1;
+  transform:translateX(-50%) translateY(0);
+}
+
+@media(max-width:480px){
+  .app{
+    padding:9px 9px 25px;
+  }
+
+  .header{
+    border-radius:17px;
+    padding:14px;
+  }
+
+  .logo-title{
+    font-size:19px;
+  }
+
+  .install-top{
+    font-size:11px;
+    padding:7px 8px;
+  }
+
+  .tab{
+    font-size:11px;
+    padding:9px 3px;
+  }
+
+  .card{
+    border-radius:16px;
+    padding:13px;
+  }
+
+  .month-name{
+    font-size:18px;
+  }
+
+  .total-value{
+    font-size:29px;
+  }
+}
 </style>
 </head>
+
 <body>
+
 <div class="app">
-  <h1>🏠 Моя коммуналка</h1>
 
-  <div class="tabs">
-    <button class="tab active" id="tabMonth">Месяц</button>
-    <button class="tab" id="tabSettings">Настройки</button>
-  </div>
+  <header class="header">
+    <div class="header-row">
 
-  <section id="monthScreen">
-    <div class="card">
-      <div class="monthbar">
-        <button id="prevMonth">‹</button>
-        <div class="monthname" id="monthName"></div>
-        <button id="nextMonth">›</button>
-      </div>
-    </div>
-
-    <div class="card">
-      <div class="row">
-        <div><div class="name">⚡ Электричество</div><div class="sub">Сумма из приложения поставщика</div></div>
-        <input id="electricity" type="number" step="0.01">
-      </div>
-
-      <div class="row">
-        <div><div class="name">🔥 Газ</div><div class="sub">Постоянная сумма, можно изменить</div></div>
-        <input id="gas" type="number" step="0.01">
-      </div>
-
-      <div class="row">
-        <div><div class="name">🗑 Мусор</div><div class="sub">Постоянная сумма, можно изменить</div></div>
-        <input id="trash" type="number" step="0.01">
-      </div>
-
-      <div class="row">
-        <div><div class="name">🏠 Капремонт</div><div class="sub">Постоянная сумма, можно изменить</div></div>
-        <input id="capital" type="number" step="0.01">
-      </div>
-
-      <div class="row">
+      <div class="logo">
+        <div class="logo-icon">🏠</div>
         <div>
-          <div class="name">💧 Вода</div>
-          <div class="sub" id="waterCalc">Введите показания</div>
-          <div class="waterbox">
-            <div class="waterline">
-              <div><div class="sub">Предыдущие</div><input id="waterPrev" type="number" step="0.01"></div>
-              <div><div class="sub">Текущие</div><input id="waterCurrent" type="number" step="0.01"></div>
+          <div class="logo-title">Моя коммуналка</div>
+          <div class="logo-sub">Учёт ежемесячных платежей</div>
+        </div>
+      </div>
+
+      <button class="install-top" onclick="showInstallHelp()">
+        На экран
+      </button>
+
+    </div>
+  </header>
+
+  <nav class="tabs">
+
+    <button class="tab active"
+            data-page="month"
+            onclick="openPage('month',this)">
+      🏠<br>Месяц
+    </button>
+
+    <button class="tab"
+            data-page="settings"
+            onclick="openPage('settings',this)">
+      ⚙️<br>Настройки
+    </button>
+
+    <button class="tab"
+            data-page="details"
+            onclick="openPage('details',this)">
+      🧾<br>Реквизиты
+    </button>
+
+    <button class="tab"
+            data-page="backup"
+            onclick="openPage('backup',this)">
+      💾<br>Копия
+    </button>
+
+  </nav>
+
+  <!-- ================= МЕСЯЦ ================= -->
+
+  <main id="page-month" class="page active">
+
+    <section class="card">
+
+      <div class="month-nav">
+
+        <button class="month-button"
+                onclick="changeMonth(-1)">
+          ‹
+        </button>
+
+        <div class="month-name" id="monthName">
+          Декабрь 2026
+        </div>
+
+        <button class="month-button"
+                onclick="changeMonth(1)">
+          ›
+        </button>
+
+      </div>
+
+      <div style="text-align:center">
+        <span id="paidBadge" class="paid-badge">
+          ✓ Оплачен
+        </span>
+      </div>
+
+      <div class="total">
+
+        <div class="total-label">
+          ИТОГО ЗА МЕСЯЦ
+        </div>
+
+        <div class="total-value"
+             id="monthTotal">
+          0 ₽
+        </div>
+
+      </div>
+
+    </section>
+
+    <section class="card">
+
+      <div class="section-title">
+        Платежи
+      </div>
+
+      <!-- Электричество -->
+
+      <div class="payment">
+
+        <div class="payment-head">
+
+          <div class="payment-name">
+            <div class="payment-icon">⚡</div>
+            Электричество
+          </div>
+
+          <div class="payment-value"
+               id="electricityValue">
+            0 ₽
+          </div>
+
+        </div>
+
+        <div class="payment-sub">
+          Сумма вводится вручную
+        </div>
+
+        <div class="payment-edit">
+
+          <input
+            id="electricityInput"
+            class="input"
+            type="number"
+            step="0.01"
+            inputmode="decimal"
+            placeholder="Введите сумму">
+
+        </div>
+
+      </div>
+
+
+      <!-- Газ -->
+
+      <div class="payment">
+
+        <div class="payment-head">
+
+          <div class="payment-name">
+            <div class="payment-icon">🔥</div>
+            Газ
+          </div>
+
+          <div class="payment-value"
+               id="gasValue">
+            0 ₽
+          </div>
+
+        </div>
+
+        <div class="payment-sub">
+          Постоянная сумма
+        </div>
+
+        <div class="payment-edit">
+
+          <input
+            id="gasInput"
+            class="input"
+            type="number"
+            step="0.01"
+            inputmode="decimal">
+
+        </div>
+
+      </div>
+
+
+      <!-- Мусор -->
+
+      <div class="payment">
+
+        <div class="payment-head">
+
+          <div class="payment-name">
+            <div class="payment-icon">🗑</div>
+            Мусор
+          </div>
+
+          <div class="payment-value"
+               id="trashValue">
+            0 ₽
+          </div>
+
+        </div>
+
+        <div class="payment-sub">
+          Постоянная сумма
+        </div>
+
+        <div class="payment-edit">
+
+          <input
+            id="trashInput"
+            class="input"
+            type="number"
+            step="0.01"
+            inputmode="decimal">
+
+        </div>
+
+      </div>
+
+
+      <!-- Капремонт -->
+
+      <div class="payment">
+
+        <div class="payment-head">
+
+          <div class="payment-name">
+            <div class="payment-icon">🏠</div>
+            Капремонт
+          </div>
+
+          <div class="payment-value"
+               id="capitalValue">
+            0 ₽
+          </div>
+
+        </div>
+
+        <div class="payment-sub">
+          Постоянная сумма
+        </div>
+
+        <div class="payment-edit">
+
+          <input
+            id="capitalInput"
+            class="input"
+            type="number"
+            step="0.01"
+            inputmode="decimal">
+
+        </div>
+
+      </div>
+
+
+      <!-- Вода -->
+
+      <div class="payment">
+
+        <div class="payment-head">
+
+          <div class="payment-name">
+            <div class="payment-icon">💧</div>
+            Вода
+          </div>
+
+          <div class="payment-value"
+               id="waterValue">
+            0 ₽
+          </div>
+
+        </div>
+
+        <div class="payment-sub"
+             id="waterFormula">
+          0 м³ × 79,99 ₽/м³
+        </div>
+
+        <div class="water-fields">
+
+          <div>
+            <div class="field-label">
+              Предыдущие показания
+            </div>
+
+            <input
+              id="waterPrevInput"
+              class="input"
+              type="number"
+              step="0.001"
+              inputmode="decimal">
+          </div>
+
+          <div>
+            <div class="field-label">
+              Текущие показания
+            </div>
+
+            <input
+              id="waterCurrentInput"
+              class="input"
+              type="number"
+              step="0.001"
+              inputmode="decimal">
+          </div>
+
+        </div>
+
+        <div style="margin-top:9px">
+
+          <div class="field-label">
+            Тариф за 1 м³
+          </div>
+
+          <input
+            id="waterRateInput"
+            class="input"
+            type="number"
+            step="0.01"
+            inputmode="decimal">
+
+        </div>
+
+      </div>
+
+
+      <!-- ТВ -->
+
+      <div class="payment">
+
+        <div class="payment-head">
+
+          <div class="payment-name">
+            <div class="payment-icon">📺</div>
+            ТВ
+          </div>
+
+          <div class="payment-value"
+               id="tvValue">
+            0 ₽
+          </div>
+
+        </div>
+
+        <div class="payment-sub">
+          Учитывается в общей сумме
+        </div>
+
+        <div class="payment-edit">
+
+          <input
+            id="tvInput"
+            class="input"
+            type="number"
+            step="0.01"
+            inputmode="decimal">
+
+        </div>
+
+      </div>
+
+
+      <!-- Связь -->
+
+      <div class="payment">
+
+        <div class="payment-head">
+
+          <div class="payment-name">
+            <div class="payment-icon">📱</div>
+            Связь
+          </div>
+
+          <div class="payment-value"
+               id="phoneValue">
+            0 ₽
+          </div>
+
+        </div>
+
+        <div class="payment-sub">
+          Учитывается в общей сумме
+        </div>
+
+        <div class="payment-edit">
+
+          <input
+            id="phoneInput"
+            class="input"
+            type="number"
+            step="0.01"
+            inputmode="decimal">
+
+        </div>
+
+      </div>
+
+
+      <!-- ОСАГО -->
+
+      <div class="payment">
+
+        <div class="payment-head">
+
+          <div class="payment-name">
+            <div class="payment-icon">🚗</div>
+            ОСАГО
+          </div>
+
+          <div class="payment-value"
+               id="osagoValue">
+            0 ₽
+          </div>
+
+        </div>
+
+        <div class="payment-sub">
+          Учитывается в общей сумме
+        </div>
+
+        <div class="payment-edit">
+
+          <input
+            id="osagoInput"
+            class="input"
+            type="number"
+            step="0.01"
+            inputmode="decimal">
+
+        </div>
+
+      </div>
+
+
+      <button class="button"
+              onclick="saveMonth()">
+        Сохранить изменения
+      </button>
+
+      <button class="button secondary"
+              id="paidButton"
+              onclick="togglePaid()">
+        ✓ Отметить месяц оплаченным
+      </button>
+
+    </section>
+
+  </main>
+
+
+  <!-- ================= НАСТРОЙКИ ================= -->
+
+  <main id="page-settings" class="page">
+
+    <section class="card">
+
+      <div class="section-title">
+        Тарифы и постоянные суммы
+      </div>
+
+      <div class="setting">
+
+        <div class="setting-row">
+
+          <div>
+            <div class="setting-name">
+              💧 Вода
+            </div>
+            <div class="setting-desc">
+              Тариф за 1 м³
             </div>
           </div>
+
+          <input
+            id="setWaterRate"
+            class="input"
+            type="number"
+            step="0.01"
+            inputmode="decimal">
+
         </div>
-        <div><input id="waterAmount" type="number" step="0.01" readonly></div>
+
       </div>
 
-      <div class="row">
-        <div><div class="name">📺 ТВ</div><div class="sub">Учитывается в общем расходе</div></div>
-        <input id="tv" type="number" step="0.01">
-      </div>
-
-      <div class="row">
-        <div><div class="name">📱 Связь</div><div class="sub">Учитывается в общем расходе</div></div>
-        <input id="phone" type="number" step="0.01">
-      </div>
-
-      <div class="row">
-        <div><div class="name">🚗 ОСАГО</div><div class="sub">Учитывается в общем расходе</div></div>
-        <input id="osago" type="number" step="0.01">
-      </div>
-
-      <div class="total"><span>ИТОГО ЗА МЕСЯЦ</span><span id="total">0,00 ₽</span></div>
-    </div>
-
-    <div class="card">
-      <button class="primary" id="paidBtn">✓ Отметить месяц оплаченным</button>
-      <div class="status" id="paidStatus"></div>
-    </div>
-  </section>
-
-  <section id="settingsScreen" class="hidden">
-    <div class="card">
-      <h2>⚙️ Настройки</h2>
 
       <div class="setting">
-        <label for="waterRate">Цена воды за 1 м³</label>
-        <input id="waterRate" type="number" step="0.01">
-        <div class="note">Тариф применяется только к новым расчётам. Старые месяцы не пересчитываются.</div>
+
+        <div class="setting-row">
+
+          <div>
+            <div class="setting-name">
+              🔥 Газ
+            </div>
+            <div class="setting-desc">
+              Постоянная сумма
+            </div>
+          </div>
+
+          <input
+            id="setGas"
+            class="input"
+            type="number"
+            step="0.01"
+            inputmode="decimal">
+
+        </div>
+
       </div>
+
 
       <div class="setting">
-        <label>Тарифы и постоянные суммы</label>
-        <div class="note">Эти значения используются для новых месяцев. Изменение тарифа не пересчитывает старые месяцы.</div>
+
+        <div class="setting-row">
+
+          <div>
+            <div class="setting-name">
+              🗑 Мусор
+            </div>
+            <div class="setting-desc">
+              Постоянная сумма
+            </div>
+          </div>
+
+          <input
+            id="setTrash"
+            class="input"
+            type="number"
+            step="0.01"
+            inputmode="decimal">
+
+        </div>
+
       </div>
 
-      <div class="setting"><label>🔥 Газ, ₽</label><input id="setGas" type="number" step="0.01"></div>
-      <div class="setting"><label>🗑 Мусор, ₽</label><input id="setTrash" type="number" step="0.01"></div>
-      <div class="setting"><label>🏠 Капремонт, ₽</label><input id="setCapital" type="number" step="0.01"></div>
-      <div class="setting"><label>📺 ТВ, ₽</label><input id="setTv" type="number" step="0.01"></div>
-      <div class="setting"><label>📱 Связь, ₽</label><input id="setPhone" type="number" step="0.01"></div>
-      <div class="setting"><label>🚗 ОСАГО, ₽</label><input id="setOsago" type="number" step="0.01"></div>
-      <button class="primary" id="saveSettings">Сохранить тарифы</button>
-      <div class="status" id="settingsStatus"></div>
-    </div>
 
-    <div class="card">
-      <h2>💾 Резервная копия</h2>
-      <div class="note">Данные хранятся только на этом устройстве. Экспортируйте резервную копию перед сменой телефона.</div>
-      <div class="actions" style="margin-top:12px">
-        <button class="secondary" id="exportBtn">Скачать копию</button>
-        <button class="secondary" id="shareBtn">Поделиться</button>
-        <button class="secondary" id="importBtn">Восстановить</button>
+      <div class="setting">
+
+        <div class="setting-row">
+
+          <div>
+            <div class="setting-name">
+              🏠 Капремонт
+            </div>
+            <div class="setting-desc">
+              Постоянная сумма
+            </div>
+          </div>
+
+          <input
+            id="setCapital"
+            class="input"
+            type="number"
+            step="0.01"
+            inputmode="decimal">
+
+        </div>
+
       </div>
-      <input class="file" id="importFile" type="file" accept=".json">
-      <div class="note" style="margin-top:10px">На Android файл обычно сначала сохраняется в «Загрузки». Кнопка «Поделиться» попробует сразу открыть системное меню Android: Telegram, Google Диск, почта и т. п. Если браузер не поддерживает эту функцию, используйте «Скачать копию» → «Загрузки» → меню файла → «Поделиться».</div>
-      <div class="status" id="backupStatus"></div>
-    </div>
-  </section>
+
+
+      <div class="setting">
+
+        <div class="setting-row">
+
+          <div>
+            <div class="setting-name">
+              📺 ТВ
+            </div>
+            <div class="setting-desc">
+              Постоянная сумма
+            </div>
+          </div>
+
+          <input
+            id="setTv"
+            class="input"
+            type="number"
+            step="0.01"
+            inputmode="decimal">
+
+        </div>
+
+      </div>
+
+
+      <div class="setting">
+
+        <div class="setting-row">
+
+          <div>
+            <div class="setting-name">
+              📱 Связь
+            </div>
+            <div class="setting-desc">
+              Постоянная сумма
+            </div>
+          </div>
+
+          <input
+            id="setPhone"
+            class="input"
+            type="number"
+            step="0.01"
+            inputmode="decimal">
+
+        </div>
+
+      </div>
+
+
+      <div class="setting">
+
+        <div class="setting-row">
+
+          <div>
+            <div class="setting-name">
+              🚗 ОСАГО
+            </div>
+            <div class="setting-desc">
+              Постоянная сумма
+            </div>
+          </div>
+
+          <input
+            id="setOsago"
+            class="input"
+            type="number"
+            step="0.01"
+            inputmode="decimal">
+
+        </div>
+
+      </div>
+
+
+      <button class="button"
+              onclick="saveSettings()">
+        Сохранить настройки
+      </button>
+
+      <div class="status"
+           id="settingsStatus">
+      </div>
+
+    </section>
+
+
+    <section class="card">
+
+      <div class="section-title">
+        Как работают тарифы
+      </div>
+
+      <div style="font-size:13px;line-height:1.55;color:var(--muted)">
+
+        Новые месяцы автоматически получают сохранённые
+        постоянные суммы.
+
+        <br><br>
+
+        <b style="color:var(--text)">
+          Вода:
+        </b>
+        тариф сохраняется отдельно для каждого месяца.
+
+        <br><br>
+
+        Если тариф воды изменится, старые месяцы
+        <b style="color:var(--text)">
+          не пересчитываются.
+        </b>
+
+      </div>
+
+    </section>
+
+  </main>
+
+
+  <!-- ================= РЕКВИЗИТЫ ================= -->
+
+  <main id="page-details" class="page">
+
+    <section class="card future">
+
+      <div class="future-title">
+        🧾 Реквизиты и оплата
+      </div>
+
+      <div style="font-size:13px;line-height:1.5">
+
+        Этот раздел пока оставлен пустым специально.
+
+        <br><br>
+
+        Здесь в будущем можно будет хранить реквизиты
+        для оплаты коммунальных услуг.
+
+      </div>
+
+      <ul class="future-list">
+
+        <li>Банк / способ оплаты</li>
+        <li>Получатель</li>
+        <li>Лицевой счёт</li>
+        <li>Номер договора</li>
+        <li>Телефон</li>
+        <li>Ссылка на оплату</li>
+        <li>Примечание</li>
+
+      </ul>
+
+    </section>
+
+
+    <section class="card">
+
+      <div class="section-title">
+        Сейчас
+      </div>
+
+      <div style="font-size:13px;line-height:1.55;color:var(--muted)">
+
+        Приложение не привязано к конкретному банку
+        и не списывает деньги самостоятельно.
+
+        <br><br>
+
+        Оно только хранит суммы, считает общий расход
+        и помогает вести историю платежей.
+
+      </div>
+
+    </section>
+
+  </main>
+
+
+  <!-- ================= РЕЗЕРВНАЯ КОПИЯ ================= -->
+
+  <main id="page-backup" class="page">
+
+    <section class="card">
+
+      <div class="section-title">
+        💾 Резервная копия
+      </div>
+
+      <div class="backup-box">
+
+        Все данные приложения хранятся только на этом устройстве.
+
+        <br><br>
+
+        Рекомендуется время от времени делать резервную копию,
+        особенно перед сменой телефона.
+
+      </div>
+
+
+      <button class="button"
+              onclick="shareBackup()">
+        📤 Поделиться резервной копией
+      </button>
+
+
+      <button class="button outline"
+              onclick="downloadBackup()">
+        💾 Скачать резервную копию
+      </button>
+
+
+      <label class="file-label">
+
+        📥 Восстановить из резервной копии
+
+        <input
+          type="file"
+          accept=".json,application/json"
+          onchange="importBackup(event)">
+
+      </label>
+
+
+      <div class="status"
+           id="backupStatus">
+      </div>
+
+    </section>
+
+
+    <section class="card install-card">
+
+      <div class="install-title">
+        📱 Добавить приложение на экран
+      </div>
+
+      <div class="install-text">
+
+        В Chrome откройте меню <b>⋮</b> и выберите
+        <b>«Добавить на главный экран»</b>
+        или <b>«Установить приложение»</b>,
+        если такой пункт предлагается.
+
+        <br><br>
+
+        После этого «Моя коммуналка» будет запускаться
+        как отдельное приложение.
+
+      </div>
+
+      <button class="button secondary"
+              onclick="showInstallHelp()">
+        Как добавить на экран
+      </button>
+
+    </section>
+
+
+    <section class="card">
+
+      <div class="section-title">
+        Важно
+      </div>
+
+      <div style="font-size:13px;line-height:1.55;color:var(--muted)">
+
+        Резервная копия содержит данные всех сохранённых месяцев,
+        настройки и историю.
+
+        <br><br>
+
+        Файл резервной копии можно отправить себе в Telegram,
+        WhatsApp, почту, облако или сохранить на другом устройстве.
+
+      </div>
+
+    </section>
+
+  </main>
+
+
+  <div class="footer">
+    «Моя коммуналка» · данные хранятся на устройстве
+  </div>
+
 </div>
 
-<script>
-const KEY='my-utilities-v1';
-const months=['Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'];
+<div id="toast" class="toast"></div>
 
-const defaults={
-  waterRate:79.99,
-  fixed:{gas:387.27,trash:208.11,capital:750,tv:500,phone:450,osago:389},
-  months:{
-    '2026-12':{
-      electricity:2056, gas:387.27, trash:208.11, capital:750,
-      waterPrev:0, waterCurrent:0, waterRate:79.99,
-      tv:500, phone:450, osago:389, paid:true
+
+<script>
+/* =========================================================
+   МОЯ КОММУНАЛКА
+   Все данные хранятся локально в localStorage
+========================================================= */
+
+const STORAGE_KEY = "my-utilities-v1";
+
+const defaults = {
+
+  waterRate: 79.99,
+
+  fixed: {
+    gas: 387.27,
+    trash: 208.11,
+    capital: 750,
+    tv: 500,
+    phone: 450,
+    osago: 389
+  },
+
+  months: {
+
+    "2026-12": {
+
+      electricity: 2056,
+
+      gas: 387.27,
+      trash: 208.11,
+      capital: 750,
+
+      waterPrev: 0,
+      waterCurrent: 0,
+      waterRate: 79.99,
+
+      tv: 500,
+      phone: 450,
+      osago: 389,
+
+      paid: true
+
     }
+
   }
+
 };
 
-let data=load();
-let current=new Date(2026,11,1);
-let selectedKey='2026-12';
 
-function load(){
+/* =========================================================
+   Загрузка данных
+========================================================= */
+
+function loadData(){
+
   try{
-    const x=JSON.parse(localStorage.getItem(KEY));
-    if(x && x.months) return x;
-  }catch(e){}
-  return structuredClone(defaults);
-}
-function save(){localStorage.setItem(KEY,JSON.stringify(data));}
 
-function keyOf(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')}
-function monthTitle(d){return months[d.getMonth()]+' '+d.getFullYear()}
-function ensureMonth(key){
-  if(data.months[key]) return;
-  const [y,m]=key.split('-').map(Number);
-  const prev=new Date(y,m-2,1);
-  const pk=keyOf(prev);
-  const p=data.months[pk] || {};
-  const prevWater=p.waterCurrent ?? 0;
-  data.months[key]={
-    electricity:0,
-    gas:p.gas ?? data.fixed.gas,
-    trash:p.trash ?? data.fixed.trash,
-    capital:p.capital ?? data.fixed.capital,
-    waterPrev:prevWater,
-    waterCurrent:prevWater,
-    waterRate:data.waterRate,
-    tv:p.tv ?? data.fixed.tv,
-    phone:p.phone ?? data.fixed.phone,
-    osago:p.osago ?? data.fixed.osago,
-    paid:false
-  };
-  save();
+    const saved =
+      localStorage.getItem(STORAGE_KEY);
+
+    if(!saved){
+
+      return JSON.parse(
+        JSON.stringify(defaults)
+      );
+
+    }
+
+    const parsed =
+      JSON.parse(saved);
+
+    return {
+
+      ...defaults,
+
+      ...parsed,
+
+      fixed:{
+        ...defaults.fixed,
+        ...(parsed.fixed || {})
+      },
+
+      months:{
+        ...defaults.months,
+        ...(parsed.months || {})
+      }
+
+    };
+
+  }catch(error){
+
+    console.error(error);
+
+    return JSON.parse(
+      JSON.stringify(defaults)
+    );
+
+  }
+
 }
-function money(n){return (Number(n)||0).toLocaleString('ru-RU',{minimumFractionDigits:2,maximumFractionDigits:2})+' ₽'}
-function val(id){return Number(document.getElementById(id).value)||0}
+
+
+let data = loadData();
+
+let selectedKey = "2026-12";
+
+
+/* =========================================================
+   Сохранение
+========================================================= */
+
+function saveData(){
+
+  localStorage.setItem(
+    STORAGE_KEY,
+    JSON.stringify(data)
+  );
+
+}
+
+
+/* =========================================================
+   Вспомогательные функции
+========================================================= */
+
+function money(value){
+
+  const n =
+    Number(value) || 0;
+
+  return n.toLocaleString("ru-RU",{
+    minimumFractionDigits:2,
+    maximumFractionDigits:2
+  }) + " ₽";
+
+}
+
+
+function numberValue(value){
+
+  const n =
+    Number(value);
+
+  return Number.isFinite(n)
+    ? n
+    : 0;
+
+}
+
+
+function monthLabel(key){
+
+  const [year,month] =
+    key.split("-").map(Number);
+
+  const date =
+    new Date(year,month - 1,1);
+
+  return date.toLocaleDateString(
+    "ru-RU",
+    {
+      month:"long",
+      year:"numeric"
+    }
+  ).replace(/^./,
+    c => c.toUpperCase()
+  );
+
+}
+
+
+function keyToDate(key){
+
+  const [year,month] =
+    key.split("-").map(Number);
+
+  return new Date(
+    year,
+    month - 1,
+    1
+  );
+
+}
+
+
+function dateToKey(date){
+
+  const y =
+    date.getFullYear();
+
+  const m =
+    String(date.getMonth()+1)
+      .padStart(2,"0");
+
+  return `${y}-${m}`;
+
+}
+
+
+/* =========================================================
+   Создание нового месяца
+========================================================= */
+
+function ensureMonth(key){
+
+  if(data.months[key]){
+
+    return data.months[key];
+
+  }
+
+
+  const date =
+    keyToDate(key);
+
+  const previousDate =
+    new Date(
+      date.getFullYear(),
+      date.getMonth()-1,
+      1
+    );
+
+  const previousKey =
+    dateToKey(previousDate);
+
+  const previous =
+    data.months[previousKey];
+
+
+  let source =
+    previous;
+
+  if(!source){
+
+    const keys =
+      Object.keys(data.months).sort();
+
+    source =
+      data.months[keys[keys.length-1]];
+
+  }
+
+
+  data.months[key] = {
+
+    electricity: 0,
+
+    gas:
+      source?.gas ??
+      data.fixed.gas,
+
+    trash:
+      source?.trash ??
+      data.fixed.trash,
+
+    capital:
+      source?.capital ??
+      data.fixed.capital,
+
+
+    waterPrev:
+      source?.waterCurrent ??
+      0,
+
+    waterCurrent:
+      source?.waterCurrent ??
+      0,
+
+    waterRate:
+      source?.waterRate ??
+      data.waterRate,
+
+
+    tv:
+      source?.tv ??
+      data.fixed.tv,
+
+    phone:
+      source?.phone ??
+      data.fixed.phone,
+
+    osago:
+      source?.osago ??
+      data.fixed.osago,
+
+    paid:false
+
+  };
+
+
+  saveData();
+
+  return data.months[key];
+
+}
+
+
+/* =========================================================
+   Расчёт
+========================================================= */
+
+function calculateWater(month){
+
+  const prev =
+    numberValue(month.waterPrev);
+
+  const current =
+    numberValue(month.waterCurrent);
+
+  const rate =
+    numberValue(month.waterRate);
+
+  const consumption =
+    Math.max(
+      0,
+      current - prev
+    );
+
+  return consumption * rate;
+
+}
+
+
+function calculateMonth(month){
+
+  return (
+
+    numberValue(month.electricity) +
+
+    numberValue(month.gas) +
+
+    numberValue(month.trash) +
+
+    numberValue(month.capital) +
+
+    calculateWater(month) +
+
+    numberValue(month.tv) +
+
+    numberValue(month.phone) +
+
+    numberValue(month.osago)
+
+  );
+
+}
+
+
+/* =========================================================
+   Отрисовка месяца
+========================================================= */
+
+function renderMonth(){
+
+  const month =
+    ensureMonth(selectedKey);
+
+
+  document.getElementById("monthName")
+    .textContent =
+      monthLabel(selectedKey);
+
+
+  document.getElementById("electricityInput")
+    .value =
+      month.electricity || "";
+
+
+  document.getElementById("gasInput")
+    .value =
+      month.gas;
+
+
+  document.getElementById("trashInput")
+    .value =
+      month.trash;
+
+
+  document.getElementById("capitalInput")
+    .value =
+      month.capital;
+
+
+  document.getElementById("waterPrevInput")
+    .value =
+      month.waterPrev;
+
+
+  document.getElementById("waterCurrentInput")
+    .value =
+      month.waterCurrent;
+
+
+  document.getElementById("waterRateInput")
+    .value =
+      month.waterRate;
+
+
+  document.getElementById("tvInput")
+    .value =
+      month.tv;
+
+
+  document.getElementById("phoneInput")
+    .value =
+      month.phone;
+
+
+  document.getElementById("osagoInput")
+    .value =
+      month.osago;
+
+
+  updateMonthPreview();
+
+}
+
+
+/* =========================================================
+   Предварительный расчёт прямо на экране
+========================================================= */
+
+function updateMonthPreview(){
+
+  const month =
+    ensureMonth(selectedKey);
+
+
+  month.electricity =
+    numberValue(
+      document.getElementById("electricityInput").value
+    );
+
+  month.gas =
+    numberValue(
+      document.getElementById("gasInput").value
+    );
+
+  month.trash =
+    numberValue(
+      document.getElementById("trashInput").value
+    );
+
+  month.capital =
+    numberValue(
+      document.getElementById("capitalInput").value
+    );
+
+  month.waterPrev =
+    numberValue(
+      document.getElementById("waterPrevInput").value
+    );
+
+  month.waterCurrent =
+    numberValue(
+      document.getElementById("waterCurrentInput").value
+    );
+
+  month.waterRate =
+    numberValue(
+      document.getElementById("waterRateInput").value
+    );
+
+  month.tv =
+    numberValue(
+      document.getElementById("tvInput").value
+    );
+
+  month.phone =
+    numberValue(
+      document.getElementById("phoneInput").value
+    );
+
+  month.osago =
+    numberValue(
+      document.getElementById("osagoInput").value
+    );
+
+
+  const water =
+    calculateWater(month);
+
+  const total =
+    calculateMonth(month);
+
+
+  document.getElementById("electricityValue")
+    .textContent =
+      money(month.electricity);
+
+
+  document.getElementById("gasValue")
+    .textContent =
+      money(month.gas);
+
+
+  document.getElementById("trashValue")
+    .textContent =
+      money(month.trash);
+
+
+  document.getElementById("capitalValue")
+    .textContent =
+      money(month.capital);
+
+
+  document.getElementById("waterValue")
+    .textContent =
+      money(water);
+
+
+  const consumption =
+    Math.max(
+      0,
+      month.waterCurrent -
+      month.waterPrev
+    );
+
+
+  document.getElementById("waterFormula")
+    .textContent =
+      `${consumption.toLocaleString("ru-RU")} м³ × ${numberValue(month.waterRate).toLocaleString("ru-RU",{minimumFractionDigits:2,maximumFractionDigits:2})} ₽/м³`;
+
+
+  document.getElementById("tvValue")
+    .textContent =
+      money(month.tv);
+
+
+  document.getElementById("phoneValue")
+    .textContent =
+      money(month.phone);
+
+
+  document.getElementById("osagoValue")
+    .textContent =
+      money(month.osago);
+
+
+  document.getElementById("monthTotal")
+    .textContent =
+      money(total);
+
+
+  const badge =
+    document.getElementById("paidBadge");
+
+
+  const paidButton =
+    document.getElementById("paidButton");
+
+
+  if(month.paid){
+
+    badge.textContent =
+      "✓ Оплачен";
+
+    badge.className =
+      "paid-badge";
+
+    paidButton.textContent =
+      "↩️ Отметить месяц как неоплаченный";
+
+  }else{
+
+    badge.textContent =
+      "Не оплачен";
+
+    badge.className =
+      "paid-badge not-paid-badge";
+
+    paidButton.textContent =
+      "✓ Отметить месяц оплаченным";
+
+  }
+
+}
+
+
+/* =========================================================
+   Сохранение месяца
+========================================================= */
+
+function saveMonth(){
+
+  const month =
+    ensureMonth(selectedKey);
+
+
+  month.electricity =
+    numberValue(
+      document.getElementById("electricityInput").value
+    );
+
+  month.gas =
+    numberValue(
+      document.getElementById("gasInput").value
+    );
+
+  month.trash =
+    numberValue(
+      document.getElementById("trashInput").value
+    );
+
+  month.capital =
+    numberValue(
+      document.getElementById("capitalInput").value
+    );
+
+  month.waterPrev =
+    numberValue(
+      document.getElementById("waterPrevInput").value
+    );
+
+  month.waterCurrent =
+    numberValue(
+      document.getElementById("waterCurrentInput").value
+    );
+
+  month.waterRate =
+    numberValue(
+      document.getElementById("waterRateInput").value
+    );
+
+  month.tv =
+    numberValue(
+      document.getElementById("tvInput").value
+    );
+
+  month.phone =
+    numberValue(
+      document.getElementById("phoneInput").value
+    );
+
+  month.osago =
+    numberValue(
+      document.getElementById("osagoInput").value
+    );
+
+
+  /* Последний введённый тариф становится
+     тарифом по умолчанию для будущих месяцев */
+
+  data.waterRate =
+    month.waterRate;
+
+
+  saveData();
+
+  renderMonth();
+
+  showToast(
+    "Изменения сохранены"
+  );
+
+}
+
+
+/* =========================================================
+   Оплата месяца
+========================================================= */
+
+function togglePaid(){
+
+  const month =
+    ensureMonth(selectedKey);
+
+  month.paid =
+    !month.paid;
+
+  saveData();
+
+  renderMonth();
+
+  showToast(
+    month.paid
+      ? "Месяц отмечен оплаченным"
+      : "Месяц отмечен как неоплаченный"
+  );
+
+}
+
+
+/* =========================================================
+   Переключение месяцев
+========================================================= */
+
+function changeMonth(direction){
+
+  const date =
+    keyToDate(selectedKey);
+
+  date.setMonth(
+    date.getMonth() + direction
+  );
+
+
+  const newKey =
+    dateToKey(date);
+
+
+  /* Не позволяем уйти раньше декабря 2026 */
+
+  if(newKey < "2026-12"){
+
+    showToast(
+      "История начинается с декабря 2026"
+    );
+
+    return;
+
+  }
+
+
+  selectedKey =
+    newKey;
+
+
+  ensureMonth(selectedKey);
+
+  renderMonth();
+
+}
+
+
+/* =========================================================
+   Настройки
+========================================================= */
 
 function renderSettings(){
-  document.getElementById('waterRate').value=data.months[selectedKey]?.waterRate ?? data.waterRate;
-  document.getElementById('setGas').value=data.fixed.gas;
-  document.getElementById('setTrash').value=data.fixed.trash;
-  document.getElementById('setCapital').value=data.fixed.capital;
-  document.getElementById('setTv').value=data.fixed.tv;
-  document.getElementById('setPhone').value=data.fixed.phone;
-  document.getElementById('setOsago').value=data.fixed.osago;
+
+  document.getElementById("setWaterRate")
+    .value =
+      data.waterRate;
+
+
+  document.getElementById("setGas")
+    .value =
+      data.fixed.gas;
+
+
+  document.getElementById("setTrash")
+    .value =
+      data.fixed.trash;
+
+
+  document.getElementById("setCapital")
+    .value =
+      data.fixed.capital;
+
+
+  document.getElementById("setTv")
+    .value =
+      data.fixed.tv;
+
+
+  document.getElementById("setPhone")
+    .value =
+      data.fixed.phone;
+
+
+  document.getElementById("setOsago")
+    .value =
+      data.fixed.osago;
+
 }
 
-function render(){
-  selectedKey=keyOf(current);
-  ensureMonth(selectedKey);
-  const m=data.months[selectedKey];
 
-  document.getElementById('monthName').textContent=monthTitle(current);
-  for(const id of ['electricity','gas','trash','capital','waterPrev','waterCurrent','tv','phone','osago'])
-    document.getElementById(id).value=m[id] ?? 0;
+function saveSettings(){
 
-  document.getElementById('waterRate').value=m.waterRate ?? data.waterRate;
-  calculate();
-  document.getElementById('paidStatus').textContent=m.paid?'✓ Этот месяц отмечен как оплаченный':'';
-  document.getElementById('paidBtn').textContent=m.paid?'✓ Месяц оплачен':'✓ Отметить месяц оплаченным';
-  renderSettings();
-}
-function calculate(){
-  const m=data.months[selectedKey];
-  const rate=Number(m.waterRate)||0;
-  const consumption=Math.max(0,(Number(m.waterCurrent)||0)-(Number(m.waterPrev)||0));
-  const water=consumption*rate;
-  m.waterAmount=water;
-  document.getElementById('waterAmount').value=water.toFixed(2);
-  document.getElementById('waterCalc').textContent=`${consumption.toLocaleString('ru-RU')} м³ × ${rate.toFixed(2).replace('.',',')} ₽/м³`;
-  const total=['electricity','gas','trash','capital','tv','phone','osago'].reduce((s,k)=>s+(Number(m[k])||0),0)+water;
-  document.getElementById('total').textContent=money(total);
-  save();
-}
-function updateField(id){
-  const m=data.months[selectedKey];
-  m[id]=Number(document.getElementById(id).value)||0;
-  if(['gas','trash','capital','tv','phone','osago'].includes(id)) data.fixed[id]=m[id];
-  calculate();
-}
-for(const id of ['electricity','gas','trash','capital','waterPrev','waterCurrent','tv','phone','osago']){
-  document.getElementById(id).addEventListener('input',()=>updateField(id));
-}
-document.getElementById('saveSettings').onclick=()=>{
-  data.fixed.gas=Number(document.getElementById('setGas').value)||0;
-  data.fixed.trash=Number(document.getElementById('setTrash').value)||0;
-  data.fixed.capital=Number(document.getElementById('setCapital').value)||0;
-  data.fixed.tv=Number(document.getElementById('setTv').value)||0;
-  data.fixed.phone=Number(document.getElementById('setPhone').value)||0;
-  data.fixed.osago=Number(document.getElementById('setOsago').value)||0;
-  data.waterRate=Number(document.getElementById('waterRate').value)||0;
-  save();
-  document.getElementById('settingsStatus').textContent='Тарифы сохранены. Текущий месяц не изменён.';
-};
+  data.waterRate =
+    numberValue(
+      document.getElementById("setWaterRate").value
+    );
 
-document.getElementById('waterRate').addEventListener('input',()=>{
-  const r=Number(document.getElementById('waterRate').value)||0;
-  data.months[selectedKey].waterRate=r;
-  data.waterRate=r;
-  calculate();
+
+  data.fixed.gas =
+    numberValue(
+      document.getElementById("setGas").value
+    );
+
+
+  data.fixed.trash =
+    numberValue(
+      document.getElementById("setTrash").value
+    );
+
+
+  data.fixed.capital =
+    numberValue(
+      document.getElementById("setCapital").value
+    );
+
+
+  data.fixed.tv =
+    numberValue(
+      document.getElementById("setTv").value
+    );
+
+
+  data.fixed.phone =
+    numberValue(
+      document.getElementById("setPhone").value
+    );
+
+
+  data.fixed.osago =
+    numberValue(
+      document.getElementById("setOsago").value
+    );
+
+
+  saveData();
+
+  document.getElementById("settingsStatus")
+    .textContent =
+      "Тарифы и суммы сохранены. Текущий месяц не изменён.";
+
+
+  showToast(
+    "Настройки сохранены"
+  );
+
+}
+
+
+/* =========================================================
+   Автосохранение введённых значений
+========================================================= */
+
+const liveInputs = [
+
+  "electricityInput",
+  "gasInput",
+  "trashInput",
+  "capitalInput",
+  "waterPrevInput",
+  "waterCurrentInput",
+  "waterRateInput",
+  "tvInput",
+  "phoneInput",
+  "osagoInput"
+
+];
+
+
+liveInputs.forEach(id => {
+
+  document.getElementById(id)
+    .addEventListener(
+      "input",
+      updateMonthPreview
+    );
+
 });
-document.getElementById('prevMonth').onclick=()=>{current.setMonth(current.getMonth()-1);render()};
-document.getElementById('nextMonth').onclick=()=>{current.setMonth(current.getMonth()+1);render()};
-document.getElementById('paidBtn').onclick=()=>{
-  const m=data.months[selectedKey]; m.paid=!m.paid; save(); render();
-};
 
-document.getElementById('tabMonth').onclick=()=>{
-  document.getElementById('monthScreen').classList.remove('hidden');
-  document.getElementById('settingsScreen').classList.add('hidden');
-  document.getElementById('tabMonth').classList.add('active');
-  document.getElementById('tabSettings').classList.remove('active');
-};
-document.getElementById('tabSettings').onclick=()=>{
-  document.getElementById('monthScreen').classList.add('hidden');
-  document.getElementById('settingsScreen').classList.remove('hidden');
-  document.getElementById('tabMonth').classList.remove('active');
-  document.getElementById('tabSettings').classList.add('active');
-  renderSettings();
-};
 
-function backupBlob(){
-  return new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
-}
-document.getElementById('exportBtn').onclick=()=>{
-  const blob=backupBlob();
-  const a=document.createElement('a');
-  a.href=URL.createObjectURL(blob);
-  a.download='Моя_коммуналка_резерв.json';
-  a.click();
-  setTimeout(()=>URL.revokeObjectURL(a.href),1000);
-  document.getElementById('backupStatus').textContent='Копия сохранена в «Загрузки».';
-};
-document.getElementById('shareBtn').onclick=async()=>{
-  const blob=backupBlob();
-  const file=new File([blob],'Моя_коммуналка_резерв.json',{type:'application/json'});
-  if(navigator.share && (!navigator.canShare || navigator.canShare({files:[file]}))){
-    try{
-      await navigator.share({title:'Резервная копия «Моя коммуналка»',text:'Резервная копия данных',files:[file]});
-      document.getElementById('backupStatus').textContent='Готово.';
-    }catch(e){
-      if(e.name!=='AbortError') document.getElementById('backupStatus').textContent='Не удалось открыть меню «Поделиться».';
-    }
-  }else{
-    document.getElementById('backupStatus').textContent='Браузер не поддерживает прямую отправку файла. Используйте скачанный файл из папки «Загрузки».';
+/* =========================================================
+   Навигация
+========================================================= */
+
+function openPage(page,button){
+
+  document
+    .querySelectorAll(".page")
+    .forEach(el =>
+      el.classList.remove("active")
+    );
+
+
+  document
+    .getElementById("page-" + page)
+    .classList.add("active");
+
+
+  document
+    .querySelectorAll(".tab")
+    .forEach(el =>
+      el.classList.remove("active")
+    );
+
+
+  if(button){
+
+    button.classList.add("active");
+
   }
-};
-document.getElementById('importBtn').onclick=()=>document.getElementById('importFile').click();
-document.getElementById('importFile').addEventListener('change',e=>{
-  const file=e.target.files[0]; if(!file)return;
-  const reader=new FileReader();
-  reader.onload=()=>{
-    try{
-      const imported=JSON.parse(reader.result);
-      if(!imported.months) throw new Error();
-      data=imported; save();
-      current=new Date(2026,11,1); render();
-      document.getElementById('backupStatus').textContent='Данные восстановлены.';
-    }catch(err){document.getElementById('backupStatus').textContent='Не удалось восстановить файл.'}
-  };
-  reader.readAsText(file);
-});
 
-render();
+
+  if(page === "settings"){
+
+    renderSettings();
+
+  }
+
+}
+
+
+/* =========================================================
+   Резервная копия
+========================================================= */
+
+function makeBackupObject(){
+
+  return {
+
+    app:
+      "Моя коммуналка",
+
+    version:
+      1,
+
+    exportedAt:
+      new Date().toISOString(),
+
+    data:
+      data
+
+  };
+
+}
+
+
+function createBackupFile(){
+
+  const json =
+    JSON.stringify(
+      makeBackupObject(),
+      null,
+      2
+    );
+
+
+  return new File(
+    [json],
+    "moja-kommunalka-backup.json",
+    {
+      type:"application/json"
+    }
+  );
+
+}
+
+
+/* =========================================================
+   Поделиться
+========================================================= */
+
+async function shareBackup(){
+
+  try{
+
+    const file =
+      createBackupFile();
+
+
+    /* Современный Android Chrome */
+
+    if(
+      navigator.share &&
+      navigator.canShare &&
+      navigator.canShare({
+        files:[file]
+      })
+    ){
+
+      await navigator.share({
+
+        title:
+          "Моя коммуналка — резервная копия",
+
+        text:
+          "Резервная копия данных «Моя коммуналка»",
+
+        files:[file]
+
+      });
+
+
+      setBackupStatus(
+        "Резервная копия открыта для отправки."
+      );
+
+      return;
+
+    }
+
+
+    /* Если браузер не умеет делиться файлами */
+
+    downloadBackup();
+
+    setBackupStatus(
+      "Этот браузер не поддерживает отправку файла напрямую. Файл скачан — его можно отправить из папки «Загрузки»."
+    );
+
+
+  }catch(error){
+
+    console.error(error);
+
+    /* Отмена меню Android — не ошибка приложения */
+
+    if(
+      error &&
+      error.name === "AbortError"
+    ){
+
+      return;
+
+    }
+
+
+    downloadBackup();
+
+    setBackupStatus(
+      "Не удалось открыть меню отправки. Файл сохранён в «Загрузки»."
+    );
+
+  }
+
+}
+
+
+/* =========================================================
+   Скачать
+========================================================= */
+
+function downloadBackup(){
+
+  const file =
+    createBackupFile();
+
+  const url =
+    URL.createObjectURL(file);
+
+
+  const a =
+    document.createElement("a");
+
+  a.href =
+    url;
+
+  a.download =
+    file.name;
+
+  document.body.appendChild(a);
+
+  a.click();
+
+  a.remove();
+
+
+  setTimeout(
+    () => URL.revokeObjectURL(url),
+    1000
+  );
+
+
+  setBackupStatus(
+    "Резервная копия сохранена."
+  );
+
+}
+
+
+/* =========================================================
+   Импорт
+========================================================= */
+
+function importBackup(event){
+
+  const file =
+    event.target.files[0];
+
+
+  if(!file){
+
+    return;
+
+  }
+
+
+  const reader =
+    new FileReader();
+
+
+  reader.onload =
+    function(){
+
+      try{
+
+        const parsed =
+          JSON.parse(reader.result);
+
+
+        if(
+          !parsed ||
+          parsed.app !== "Моя коммуналка" ||
+          !parsed.data
+        ){
+
+          throw new Error(
+            "Неверный файл"
+          );
+
+        }
+
+
+        if(
+          !parsed.data.months ||
+          !parsed.data.fixed
+        ){
+
+          throw new Error(
+            "Повреждённая структура"
+          );
+
+        }
+
+
+        if(
+          !confirm(
+            "Заменить текущие данные данными из резервной копии?"
+          )
+        ){
+
+          event.target.value = "";
+
+          return;
+
+        }
+
+
+        data = {
+
+          ...defaults,
+
+          ...parsed.data,
+
+          fixed:{
+            ...defaults.fixed,
+            ...(parsed.data.fixed || {})
+          },
+
+          months:{
+            ...parsed.data.months
+          }
+
+        };
+
+
+        saveData();
+
+
+        /* После восстановления открываем
+           последний сохранённый месяц */
+
+        const keys =
+          Object.keys(data.months)
+            .sort();
+
+
+        selectedKey =
+          keys[keys.length - 1] ||
+          "2026-12";
+
+
+        renderMonth();
+
+        renderSettings();
+
+
+        setBackupStatus(
+          "Резервная копия успешно восстановлена."
+        );
+
+
+        showToast(
+          "Данные восстановлены"
+        );
+
+
+      }catch(error){
+
+        console.error(error);
+
+        setBackupStatus(
+          "Ошибка: файл не является резервной копией «Моя коммуналка»."
+        );
+
+      }
+
+
+      event.target.value = "";
+
+    };
+
+
+  reader.readAsText(file);
+
+}
+
+
+/* =========================================================
+   Статус резервной копии
+========================================================= */
+
+function setBackupStatus(text){
+
+  const el =
+    document.getElementById(
+      "backupStatus"
+    );
+
+  if(el){
+
+    el.textContent =
+      text;
+
+  }
+
+}
+
+
+/* =========================================================
+   Подсказка по установке
+========================================================= */
+
+function showInstallHelp(){
+
+  alert(
+
+    "Как добавить «Мою коммуналку» на главный экран:\n\n" +
+
+    "1. Откройте приложение в Chrome.\n\n" +
+
+    "2. Нажмите ⋮ в правом верхнем углу.\n\n" +
+
+    "3. Выберите «Добавить на главный экран» " +
+    "или «Установить приложение», если такой пункт есть.\n\n" +
+
+    "4. Подтвердите добавление.\n\n" +
+
+    "После этого приложение появится среди приложений " +
+    "на телефоне."
+
+  );
+
+}
+
+
+/* =========================================================
+   Уведомления
+========================================================= */
+
+let toastTimer = null;
+
+
+function showToast(text){
+
+  const toast =
+    document.getElementById("toast");
+
+
+  toast.textContent =
+    text;
+
+
+  toast.classList.add("show");
+
+
+  clearTimeout(toastTimer);
+
+
+  toastTimer =
+    setTimeout(
+      () =>
+        toast.classList.remove("show"),
+      2200
+    );
+
+}
+
+
+/* =========================================================
+   Запуск
+========================================================= */
+
+ensureMonth(selectedKey);
+
+renderMonth();
+
+renderSettings();
+
+
+/* =========================================================
+   Сохранение при уходе со страницы
+========================================================= */
+
+window.addEventListener(
+  "beforeunload",
+  saveData
+);
+
 </script>
+
 </body>
 </html>
